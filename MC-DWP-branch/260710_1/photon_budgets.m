@@ -32,7 +32,7 @@ else
 % efficiency functions should have been loaded.
     x = spectrometer.wl_range(1):spectrometer.wl_range(2);
     y0 = spectrometer.order0_fit(x);
-    y1 = 1 - spectrometer.order1_fit(x);
+    y1 = spectrometer.order1_fit(x);
     
     if debug == true
         plot(x,y0,x,y1);

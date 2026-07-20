@@ -1,5 +1,6 @@
 function outdata = ssmlm_sim( ...
-        photons, sim_settings, specmtr, spectral, camera, microscope, n_iter, rng_init)
+        photons, sim_settings, specmtr, spectral, camera, microscope, ...
+        n_iter, rng_init, output_folder)
 % This function simulates the sSMLM experiment. It takes in the parameters
 % of the experiment, and outputs the calculated parameters of the experiment.
 %
@@ -86,8 +87,14 @@ function outdata = ssmlm_sim( ...
 %
 
 % check inputs
-if nargin == 8
+if nargin == 9
     rng(rng_init);
+end
+
+% Preserve compatibility with older calls that do not specify an output
+% folder. In that case, save in a data folder under the current directory.
+if nargin < 9 || isempty(output_folder)
+    output_folder = fullfile(pwd, 'data');
 end
 
 if length(sim_settings.psf_size) == 1
@@ -101,7 +108,9 @@ if strcmp(photons.mode, 'lognormal')
     photons.N = round(exp(photons.N_mu + photons.N_sig ^2 / 2) * 2);
 end
 
-[file_exists, file_path] = checksavefile(photons, sim_settings, specmtr, spectral, camera, microscope, n_iter, rng_init);
+[file_exists, file_path] = checksavefile( ...
+    photons, sim_settings, specmtr, spectral, camera, microscope, ...
+    n_iter, rng_init, output_folder);
 
 if file_exists
     load(file_path);
@@ -215,6 +224,7 @@ wls = nan(n_iter,psf1_wl_width+1);
 
 % start simulation
 parfor iter = 1:n_iter
+% for iter = 1:n_iter % WZ 260704
 % spectral distribution
 % generate wavelength of each of the _N_ photons based on the specified distribution. 
 % remove photons that are out of the concerned range

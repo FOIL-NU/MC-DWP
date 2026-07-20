@@ -1,5 +1,6 @@
 function [file_exists, file_path] = checksavefile( ...
-    photons, sim_settings, specmtr, spectral, camera, microscope, n_iterations, rng_init)
+    photons, sim_settings, specmtr, spectral, camera, microscope, ...
+    n_iterations, rng_init, output_folder)
 % This function checks if a savefile exists for the current simulation
 % settings. If it does, it returns the path to the file. If it does not, it
 % returns the path to the next file to be created.
@@ -18,7 +19,7 @@ function [file_exists, file_path] = checksavefile( ...
 % Last modified by Weihong Yeo, Northwestern University, 2023-05-18.
 %
 
-currdir = 'data';
+currdir = output_folder;
 chkmkdir(currdir);
 
 currdir = [currdir, '/iter', sprintf('%d', n_iterations)];

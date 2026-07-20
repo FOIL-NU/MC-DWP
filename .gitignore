@@ -1,0 +1,15 @@
+# MATLAB editor and autosave files
+*.asv
+*.autosave
+*~
+
+# Generated simulation results
+results/
+outputs/
+MC-DWP-branch/*/data/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+

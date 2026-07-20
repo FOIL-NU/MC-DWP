@@ -1,4 +1,23 @@
+clear; close all; clc % WZ 260522
+
 %% sample script
+%% output location, cG WZ 260710 
+
+output_root = fullfile(projectRoot_v1(), 'results', 'MC-DWP-branch');
+
+% Use the name of the folder containing this example.m file as the run ID.
+example_file = mfilename('fullpath');
+example_folder = fileparts(example_file);
+[~, run_id] = fileparts(example_folder);
+
+assert(~isempty(run_id), ...
+    'Cannot determine the run ID from the folder containing example.m.');
+
+output_folder = fullfile(output_root, run_id, 'data');
+
+fprintf('Run ID: %s\n', run_id);
+fprintf('Output folder: %s\n', output_folder);
+
 %% experimental parameters
 
 n_iterations = 100;
@@ -8,7 +27,7 @@ photons.B_equal = false;
 photons.mode = 'constant';
 
 % place varied parameters below...
-parameter_in1 = [680];
+parameter_in1 = [680]; 
 
 %% default parameters
 % spectral characteristics
@@ -56,9 +75,10 @@ for i1 = 1:length(parameter_in1)
     spectral.lambda = parameter_in1(i1);
     
     spectrometer.type = 'dwp';
-    spectrometer.bs_split = 'none';
+    spectrometer.bs_split = '5050';
     
     outdata = ssmlm_sim(photons, sim_settings, ...
-        spectrometer, spectral, camera, microscope, n_iterations, 8);
+        spectrometer, spectral, camera, microscope, n_iterations, 8, ...
+        output_folder);
     parameter_out{i1} = outdata;
 end

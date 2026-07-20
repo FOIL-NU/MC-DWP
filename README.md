@@ -1,50 +1,123 @@
-# MC-DWP: A Monte-Carlo simulation package of Spectroscopic Single-Molecule Localization Microscopy
-The MC-DWP package is a comprehensive suite of simulation tools for optimizing and understanding spectroscopic single-molecule localization microscopy (sSMLM) experiments.
+# MC-DWP
 
-## Main Function
-The main function of the package is `ssmlm_sim`, which takes in parameters related to the experimental setup, the microscope, the camera, and the spectrometer, and outputs the fitted data of the localization and spectral information of the simulation.
+Physically informed Monte Carlo simulation and figure-reproduction code for
+dual-wedge-prism (DWP) spectroscopic single-molecule localization microscopy
+(sSMLM).
 
-## Included Functions
-This package includes several helper functions:
+This repository accompanies:
 
-- `checksavefile`: Checks if a savefile exists for the current simulation settings.
-- `dwp_module`: Calculates the diffraction angle after passing through the DWP module in radians.
-- `gaussian2dcirc`: Returns a symmetric 2D Gaussian function with offset.
-- `grating_data`: Returns the dispersion and efficiency of a given grating.
-- `load_efficiency`: Loads the efficiency data for the spectrometer.
-- `load_fluor`: Loads fluorophore data from a file.
-- `load_spectral`: Loads the spectral information from the fpbase database.
-- `mle_fn`: Implements the MLE cost function for the 2D Gaussian.
-- `photon_budgets`: Calculates the background photon budget for a given splitting ratio.
-- `psfsample`: Implements the sampling of the PSF onto the imaging sensor for a given set of photon positions.
-- `sellmeier`: Implements the Sellmeier equation for glass.
+> Yeo, W.-H., Sun, C. & Zhang, H. F. “Physically informed Monte Carlo
+> simulation of dual-wedge prism-based spectroscopic single-molecule
+> localization microscopy.” *Journal of Biomedical Optics* **29**(S1),
+> S11502 (2024). [https://doi.org/10.1117/1.JBO.29.S1.S11502](https://doi.org/10.1117/1.JBO.29.S1.S11502)
 
-## Getting Started
+## Repository contents
 
-To use the ssmlm-sim package, clone the repository:
-
-```bash
-git clone https://github.com/FOIL-NU/MC-DWP.git
+```text
+.
+|-- MC-DWP-branch/
+|   |-- setup.m                 Project setup script
+|   |-- bs_data.csv             Beam-splitter calibration data
+|   |-- eff_data.csv            Optical-efficiency data
+|   |-- grating_data.mat        Grating calibration data
+|   `-- 260710_1/
+|       |-- example.m           Monte Carlo simulation example
+|       |-- ssmlm_sim.m         Main simulation function
+|       |-- *.m                 Supporting simulation functions
+|       `-- figs/               Figure-reproduction and analysis scripts
+`-- utils/                      Shared plotting utilities
 ```
 
-Then in your MATLAB script, you can use the ssmlm-sim functions. Here's an example using the main `ssmlm_sim` function:
+## Requirements
 
-```MATLAB
-addpath(genpath('path_to_ssmlm_sim_package'));
-% define your input parameters here
-outdata = ssmlm_sim(photons, sim_settings, specmtr, spectral, camera, microscope, n_iter, rng_init);
+The current version was tested with MATLAB R2026a. The simulation uses:
+
+- Curve Fitting Toolbox
+- Statistics and Machine Learning Toolbox
+- Parallel Computing Toolbox
+
+The Fig. 1k demonstration itself does not run the Monte Carlo simulation, but
+it uses the plotting utilities included in this repository.
+
+## Quick start: Fig. 1k
+
+Clone the repository and start MATLAB in the repository root:
+
+```matlab
+run(fullfile("MC-DWP-branch", "setup.m"));
+Fig1k_v2;
 ```
 
-Please replace `'path_to_ssmlm_sim_package'` with the actual path to the cloned ssmlm-sim package.
+`Fig1k_v2.m` generates three plots:
 
-Please refer to individual function documentation for usage instructions.
+1. DWP deflection, `x_disp`, as a function of wavelength.
+2. Normalized deflection corresponding to the trend shown in Fig. 1k.
+3. Deflected wavelength, `lambda + x_disp`, compared with the unbiased line.
 
-See `example.m` for an example script to start out.
+Together, these plots reproduce the calculation used for Fig. 1k and
+illustrate its physical meaning: the DWP introduces a wavelength-dependent,
+nonlinear spectral displacement.
+
+The script is located at
+`MC-DWP-branch/260710_1/figs/Fig1k_v2.m`.
+
+## Running the Monte Carlo example
+
+After running `setup.m`, open `MC-DWP-branch/260710_1/example.m` and run the
+script. Results are written beneath the repository's ignored `results`
+directory. The example defines the photon,
+spectral, camera, spectrometer, microscope, and simulation parameters before
+calling `ssmlm_sim`.
+
+The random-number seed is passed explicitly to `ssmlm_sim` to support
+repeatable runs. Runtime depends on the number of iterations and the available
+parallel workers.
+
+## Figure scripts
+
+The `figs` directory contains scripts associated with Figs. 1, 3, 4, S1, and
+S2. Scripts whose names end in `_S1` run simulations and save results. Scripts
+whose names end in `_S2` load saved results and generate the corresponding
+analysis plots. Both stages use the repository-relative `results` directory,
+so no machine-specific path configuration is required.
+
+## Input and output data
+
+The CSV and MAT files in `MC-DWP-branch` are input calibration data used by the
+simulation. Generated Monte Carlo results are not tracked by default because
+they can be large; keep them in a local `data` or `results` directory.
+
+## Authorship and contributions
+
+- Wei-Hong Yeo developed the original MC-DWP simulation.
+- Cheng Sun and Hao F. Zhang supervised the research described in the
+  associated publication.
+- Weiyan Zhou developed the figure-reproduction and physical-interpretation
+  scripts and updated the simulation workflow and documentation.
+
+Git history records the authorship of individual changes. Please use GitHub
+issues for questions, bug reports, or proposed improvements.
+
+## Citation
+
+If this repository contributes to your work, please cite the associated paper:
+
+```bibtex
+@article{yeo2024mcdwp,
+  author  = {Yeo, Wei-Hong and Sun, Cheng and Zhang, Hao F.},
+  title   = {Physically informed Monte Carlo simulation of dual-wedge prism-based spectroscopic single-molecule localization microscopy},
+  journal = {Journal of Biomedical Optics},
+  volume  = {29},
+  number  = {S1},
+  pages   = {S11502},
+  year    = {2024},
+  doi     = {10.1117/1.JBO.29.S1.S11502}
+}
+```
 
 ## License
 
-This project is licensed under the terms of the CC BY-NC license.
-
-## Contact
-
-If you have any questions, please reach out to Wei Hong Yeo from [Functional Optical Imaging Laboratory](foil.northwestern.edu), Northwestern University, 2023.
+The existing MC-DWP project is distributed under the Creative Commons
+Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0). Consult the
+repository owners before redistributing third-party calibration data or using
+the software outside the scope permitted by that license.

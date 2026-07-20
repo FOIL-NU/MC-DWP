@@ -83,7 +83,11 @@ elseif strcmp(spectrometer.type, 'dwp')
         s_reflect = rawdata{relevant_wl, strcat(split, ' s reflect')};
         
         % first order
-        mean_transmit = 1 - mean([p_transmit, s_transmit], 2)/100 .* dwp_eff(:);
+        % mean_transmit = 1 - mean([p_transmit, s_transmit], 2)/100 .* dwp_eff(:);
+        % WZ 260522 I doubt the above line. 
+        % According to the description and the schematic in Fig. 1a, I think mean_transmit should be
+        mean_transmit = mean([p_transmit, s_transmit], 2)/100 .* dwp_eff(:); % WZ 260522
+        
         % zeroth order
         mean_reflect = mean([p_reflect, s_reflect], 2)/100 .* rap_eff(:);
         
@@ -120,5 +124,14 @@ if debug
         plot(specmtr.data_wl, polyval(specmtr.order1_fit, specmtr.data_effwl));
     
     end
+end
+if 0 % visualization, WZ 260704 
+    figure; 
+    plot(wl(:), eff0(:))
+    hold on; 
+    plot(wl(:), spectrometer.order0_fit(wl(:)))
+    plot(wl(:), eff1)
+    plot(wl(:), spectrometer.order1_fit(wl(:)))
+    ylim([0 1])
 end
 end
