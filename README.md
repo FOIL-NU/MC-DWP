@@ -76,10 +76,68 @@ parallel workers.
 ## Figure scripts
 
 The `figs` directory contains scripts associated with Figs. 1, 3, 4, S1, and
-S2. Scripts whose names end in `_S1` run simulations and save results. Scripts
-whose names end in `_S2` load saved results and generate the corresponding
-analysis plots. Both stages use the repository-relative `results` directory,
-so no machine-specific path configuration is required.
+S2. Figure 3 uses a three-stage workflow:
+
+| Comparison | Simulation data | Analysis | Simulation-theory overlay |
+| --- | --- | --- | --- |
+| Figs. 3a and 3d: emitted-photon sweep | `Fig3ad_S1_v1.m` | `Fig3ad_S2_v2.m` | `Fig3ad_exp_eq_v1.m` |
+| Figs. 3b and 3e: background-photon sweep | `Fig3be_S1_v1.m` | `Fig3be_S2_v2.m` | `Fig3be_exp_eq_v1.m` |
+| Figs. 3c and 3f: spectral-peak sweep | `Fig3cf_S1_v1.m` | `Fig3cf_S2_v1.m` | `Fig3cf_exp_eq_v1.m` |
+
+The `_S1` scripts run the Monte Carlo simulations and save their results. The
+`_S2` scripts load those results and quantify localization and spectral
+precision and bias. The `_exp_eq` scripts run the corresponding `_S2` analysis
+and overlay the theoretical predictions as black dashed curves:
+
+- `eq5_v1.m` evaluates Eq. (5), the theoretical localization precision.
+- `eq6_v1.m` evaluates Eq. (6), the theoretical spectral precision and
+  variance.
+
+Run `setup.m` once after cloning the repository:
+
+```matlab
+run(fullfile("MC-DWP-branch", "setup.m"));
+```
+
+Then follow all three stages for the desired comparison.
+
+### Reproducing Figs. 3a and 3d
+
+```matlab
+Fig3ad_S1_v1;       % 1. Generate the emitted-photon sweep data
+Fig3ad_S2_v2;       % 2. Plot and quantify the simulation results
+Fig3ad_exp_eq_v1;   % 3. Overlay Eqs. (5) and (6)
+```
+
+`Fig3ad_exp_eq_v1.m` reproduces the Fig. 3a localization-precision and Fig. 3d
+spectral-precision comparisons by adding the theoretical predictions to the
+simulation plots.
+
+### Reproducing Figs. 3b and 3e
+
+```matlab
+Fig3be_S1_v1;       % 1. Generate the background-photon sweep data
+Fig3be_S2_v2;       % 2. Plot and quantify the simulation results
+Fig3be_exp_eq_v1;   % 3. Overlay Eqs. (5) and (6)
+```
+
+### Reproducing Figs. 3c and 3f
+
+```matlab
+Fig3cf_S1_v1;       % 1. Generate the spectral-peak sweep data
+Fig3cf_S2_v1;       % 2. Plot and quantify the simulation results
+Fig3cf_exp_eq_v1;   % 3. Overlay Eqs. (5) and (6)
+```
+
+The `_S1` simulations may take substantial time. Allow an `_S1` script to
+finish before starting its `_S2` script. Each `_exp_eq` script overlays theory
+onto the open `_S2` figures. If it is launched in a fresh MATLAB session, it
+locates the repository and runs the corresponding `_S2` analysis automatically.
+
+All simulation and analysis scripts use the repository-relative `results`
+directory; no drive letter, username, or manual `addpath` configuration is
+required. Parameters in every `_S2` and `_exp_eq` pair must remain consistent
+with the corresponding `_S1` script.
 
 ## Input and output data
 

@@ -18,7 +18,7 @@ run_id = '260710_1';
 data_root = fullfile(projectRoot_v1(), 'results', ...
     'MC-DWP-branch', run_id, 'data');
 
-n_iterations = 1000;
+n_iterations = 200;
 N = 700;                       % photons.N
 lambda = 680;                  % spectral.lambda used in S1
 spectral_width = 20;           % spectral.sigma

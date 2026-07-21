@@ -23,7 +23,7 @@ fprintf('Output folder: %s\n', output_folder);
 %% experimental parameters
 
 for photonsN = [5000, 3750, 2750, 2000, 1500, 1000, 800, 600, 400, 250, 100]
-    n_iterations = 2000; % expNote. 100, 200, 250, 1000, 2000 
+    n_iterations = 200; % expNote. 100, 200, 250, 1000, 2000 
     photons.N = photonsN;  % photon budget for both channels
     photons.B = 15;    % photons per pixel for both channels
     photons.B_equal = false;

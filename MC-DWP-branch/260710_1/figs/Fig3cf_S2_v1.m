@@ -14,7 +14,7 @@ run_id = '260710_1';
 data_root = fullfile(projectRoot_v1(), 'results', ...
     'MC-DWP-branch', run_id, 'data');
 
-n_iterations = 1000; 
+n_iterations = 2000;              % must match Fig3cf_S1_v1.m
 N = 700;                       % photons.N
 background_photons = 15;      % photons.B
 spectral_width = 20;           % spectral.sigma
