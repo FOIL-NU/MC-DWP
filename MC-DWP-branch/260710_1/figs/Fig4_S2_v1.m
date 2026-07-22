@@ -12,7 +12,7 @@ run_id = '260710_1';
 data_root = fullfile(projectRoot_v1(), 'results', ...
     'MC-DWP-branch', run_id, 'data');
 
-n_iterations = 1000;
+n_iterations = 200;
 file_number = '001.mat';
 bs_values = {'7030', '5050'}; % '3070', '5050'
 n_bs = numel(bs_values);

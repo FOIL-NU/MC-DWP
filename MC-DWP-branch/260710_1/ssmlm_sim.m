@@ -400,7 +400,7 @@ outdata.order1_centroid_estd = spectral_centroids;
 % and the first order spectral width. and orig, estd, true should have similar 
 % result for the specwidth calculation, because orig, estd, true only refers to 
 % the sse correction used.
+save(file_path);
 
 end
-save(file_path);
 end

@@ -24,7 +24,7 @@ fprintf('Output folder: %s\n', output_folder);
 
 % expNote. 10:10:80, (10:10:80)./2.355, 
 for spectralSigma = (10:10:80)./2.355 % standard deviation = FWHM./2.355 
-    n_iterations = 1000; 
+    n_iterations = 200; 
     photons.N = 700;  % photon budget for both channels
     photons.B = 15;    % photons per pixel for both channels
     photons.B_equal = false;
@@ -79,7 +79,7 @@ for spectralSigma = (10:10:80)./2.355 % standard deviation = FWHM./2.355
         spectral.lambda = parameter_in1(i1);
 
         spectrometer.type = 'dwp';
-        spectrometer.bs_split = '7030'; % expNote. '5050', '3070', '7030'
+        spectrometer.bs_split = '5050'; % expNote. '5050', '3070', '7030'
 
         outdata = ssmlm_sim(photons, sim_settings, ...
             spectrometer, spectral, camera, microscope, n_iterations, 8, ...
